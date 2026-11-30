@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Exports\UsersExport;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Maatwebsite\Excel\Facades\Excel;
 
 class UserController extends Controller
 {
@@ -23,7 +22,7 @@ class UserController extends Controller
 
     public function exportUsers()
     {
-        return Excel::download(new UsersExport, 'users.xlsx');
+        return (new UsersExport)->download('users.csv');
     }
 
     public function lockRegistrationAccess(Request $request)

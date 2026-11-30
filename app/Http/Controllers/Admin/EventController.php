@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Exports\EventsExport;
 use App\Http\Controllers\Controller;
-use Maatwebsite\Excel\Facades\Excel;
 
 class EventController extends Controller
 {
@@ -15,6 +14,6 @@ class EventController extends Controller
 
     public function exportEvents()
     {
-        return Excel::download(new EventsExport, 'events.xlsx');
+        return (new EventsExport)->download('events.csv');
     }
 }

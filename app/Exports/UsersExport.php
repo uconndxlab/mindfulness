@@ -4,16 +4,13 @@ namespace App\Exports;
 
 use App\Enums\MilestoneType;
 use App\Models\User;
-use Illuminate\Support\Collection;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\WithHeadings;
-use Maatwebsite\Excel\Concerns\WithMapping;
+use Illuminate\Database\Eloquent\Builder;
 
-class UsersExport implements FromCollection, WithHeadings, WithMapping
+class UsersExport extends CsvExport
 {
-    public function collection(): Collection
+    public function query(): Builder
     {
-        return User::all();
+        return User::query();
     }
 
     public function headings(): array

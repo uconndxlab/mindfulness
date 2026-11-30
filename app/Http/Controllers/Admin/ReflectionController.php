@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Exports\ReflectionsExport;
 use App\Http\Controllers\Controller;
-use Maatwebsite\Excel\Facades\Excel;
 
 class ReflectionController extends Controller
 {
@@ -15,6 +14,6 @@ class ReflectionController extends Controller
 
     public function exportReflections()
     {
-        return Excel::download(new ReflectionsExport, 'reflections.xlsx');
+        return (new ReflectionsExport)->download('reflections.csv');
     }
 }
