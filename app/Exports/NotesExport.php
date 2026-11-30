@@ -3,16 +3,13 @@
 namespace App\Exports;
 
 use App\Models\Note;
-use Illuminate\Support\Collection;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\WithHeadings;
-use Maatwebsite\Excel\Concerns\WithMapping;
+use Illuminate\Database\Eloquent\Builder;
 
-class NotesExport implements FromCollection, WithHeadings, WithMapping
+class NotesExport extends CsvExport
 {
-    public function collection(): Collection
+    public function query(): Builder
     {
-        return Note::with(['user:id,hh_id'])->get();
+        return Note::with(['user:id,hh_id']);
     }
 
     public function headings(): array

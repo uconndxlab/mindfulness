@@ -5,21 +5,18 @@ namespace App\Exports;
 use App\Models\Module;
 use App\Models\QuizAnswers;
 use App\Services\QuizAnswerFormatter;
-use Illuminate\Support\Collection;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\WithHeadings;
-use Maatwebsite\Excel\Concerns\WithMapping;
+use Illuminate\Database\Eloquent\Builder;
 
-class ReflectionsExport implements FromCollection, WithHeadings, WithMapping
+class ReflectionsExport extends CsvExport
 {
-    public function collection(): Collection
+    public function query(): Builder
     {
         return QuizAnswers::with([
             'user:id,hh_id',
             'quiz:id,title',
             'activity:id,title',
             'subject',
-        ])->get();
+        ]);
     }
 
     public function headings(): array

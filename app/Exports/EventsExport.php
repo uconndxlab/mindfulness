@@ -3,17 +3,14 @@
 namespace App\Exports;
 
 use App\Models\EventLog;
-use Illuminate\Support\Collection;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\WithHeadings;
-use Maatwebsite\Excel\Concerns\WithMapping;
 
-class EventsExport implements FromCollection, WithHeadings, WithMapping
+class EventsExport extends CsvExport
 {
-    public function collection(): Collection
+    public function query(): Builder
     {
-        return EventLog::with('causer:id,hh_id', 'subject')->get();
+        return EventLog::with('causer:id,hh_id', 'subject');
     }
 
     public function headings(): array
